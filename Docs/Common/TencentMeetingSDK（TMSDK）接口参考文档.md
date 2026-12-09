@@ -2924,6 +2924,18 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableAskYuanbao | bool | 工具箱"问元宝"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开 |
   | enableTranscription | bool | 工具箱"文字转写"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开 |
   | enableJiYao | bool | 工具箱"元宝纪要"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开；关闭后入口隐藏、元宝弹幕关闭、入会元宝纪要提示隐藏，相当于总开关 |
+  | enableAnnotationSave | 未注明 | 已注册配置项（注册组 ToolboxVisibility） | 未注明 | 未注明 | 注册组 `ToolboxVisibility`；注册位置 `userconfig_service_toolbox_handlers.cc:53` |
+  | enableInMeetingTopbarSettings | 未注明 | 已注册配置项（注册组 ToolboxVisibility） | 未注明 | 未注明 | 注册组 `ToolboxVisibility`；注册位置 `userconfig_service_toolbox_handlers.cc:45` |
+  | enableMoreLayoutEntries | 未注明 | 已注册配置项（注册组 ToolboxVisibility） | 未注明 | 未注明 | 注册组 `ToolboxVisibility`；注册位置 `userconfig_service_toolbox_handlers.cc:46` |
+  | enableNameBadgeSettings | 未注明 | 已注册配置项（注册组 ToolboxVisibility） | 未注明 | 未注明 | 注册组 `ToolboxVisibility`；注册位置 `userconfig_service_toolbox_handlers.cc:47` |
+  | enableVoicePrintRecognitionSettings | 未注明 | 已注册配置项（注册组 ToolboxVisibility） | 未注明 | 未注明 | 注册组 `ToolboxVisibility`；注册位置 `userconfig_service_toolbox_handlers.cc:50` |
+
+  **Safety**
+
+  | 设置项key | 类型 | 说明 | 平台 | 可用版本 | 备注 |
+  | ------ | :------: | :------: | :------: | :------: | ------ |
+  | enableOnlineCoursesMode | 未注明 | 已注册配置项（注册组 Safety） | 未注明 | 未注明 | 注册组 `Safety`；注册位置 `userconfig_service_safety_handlers.cc:19` |
+
 
   > 以上设置项均需在初始化并登录后调用生效；`config_value`按对应类型（bool/int/string）传递，具体格式参考`setUserConfiguration`函数示例。
 
