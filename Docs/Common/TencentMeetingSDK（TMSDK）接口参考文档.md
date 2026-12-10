@@ -2924,6 +2924,18 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableAskYuanbao | bool | 工具箱"问元宝"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开 |
   | enableTranscription | bool | 工具箱"文字转写"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开 |
   | enableJiYao | bool | 工具箱"元宝纪要"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开；关闭后入口隐藏、元宝弹幕关闭、入会元宝纪要提示隐藏，相当于总开关 |
+  | enableAnnotationSave | bool | 批注工具栏“保存”入口显示/隐藏；仅控制批注工具栏保存入口是否展示 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
+  | enableInMeetingTopbarSettings | bool | 会中顶部栏设置按钮显示/隐藏；仅允许在非会中状态设置，会中禁止修改 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅允许在非会中状态设置，会中禁止修改 |
+  | enableMoreLayoutEntries | bool | 工具箱/工具栏中布局面板扩展入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
+  | enableNameBadgeSettings | bool | 控制会中“更多”面板、设置页和移动端设置项中的名牌设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
+  | enableVoicePrintRecognitionSettings | bool | 声纹识别设置页入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅控制设置页入口是否展示，不改变声纹识别功能开关本身 |
+
+  **安全设置**
+
+  | 设置项key | 类型 | 说明 | 平台 | 可用版本 | 备注 |
+  | ------ | :------: | :------: | :------: | :------: | ------ |
+  | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）中网课模式入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 仅控制入口显示/隐藏 |
+
 
   > 以上设置项均需在初始化并登录后调用生效；`config_value`按对应类型（bool/int/string）传递，具体格式参考`setUserConfiguration`函数示例。
 
