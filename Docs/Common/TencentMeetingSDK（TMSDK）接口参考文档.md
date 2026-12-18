@@ -2901,6 +2901,7 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableEchoCancellation | bool | 音乐模式与专业音频：是否启用回声消除 | Mac,Win | >= 3.43.100 | 桌面端特有；可实现为仅会外可配置，会中调用返回失败 |
   | enableDigitalAGC | bool | 音乐模式与专业音频：是否启用数字AGC | Mac,Win | >= 3.43.100 | 桌面端特有；可实现为仅会外可配置，会中调用返回失败 |
   | enableVoicePrintRecognition | bool | 是否启用声纹识别 | Android,iOS,Mac,Win | >= 3.45.200 | - |
+  | enableVoicePrintRecognitionSettings | bool | 声纹识别设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅控制设置页入口是否展示，不改变声纹识别功能开关 |
 
   **字幕与转写**
 
@@ -2928,8 +2929,7 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableInMeetingSettings | bool | 会中顶部栏设置按钮显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅允许在非会中状态设置，会中禁止修改 |
   | enableMoreLayoutEntries | bool | 工具箱/工具栏中的布局面板扩展入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableNameBadgeSettings | bool | 会中"更多"面板、设置页及移动端设置项的名牌设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
-  | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）"网课模式"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | - |
-  | enableVoicePrintRecognitionSettings | bool | 声纹识别设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅控制设置页入口是否展示，不改变声纹识别功能开关 |
+  | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）"网课模式"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
 
   > 以上设置项均需在初始化并登录后调用生效；`config_value`按对应类型（bool/int/string）传递，具体格式参考`setUserConfiguration`函数示例。
 
