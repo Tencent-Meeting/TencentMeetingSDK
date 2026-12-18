@@ -2927,7 +2927,7 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableJiYao | bool | 工具箱"元宝纪要"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开；关闭后入口隐藏、元宝弹幕关闭、入会元宝纪要提示隐藏，相当于总开关 |
   | enableAnnotationSave | bool | 批注工具栏"保存"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableInMeetingSettings | bool | 会中顶部栏设置按钮显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅允许在非会中状态设置，会中禁止修改 |
-  | enableMoreLayoutEntries | bool | 工具箱/工具栏中的布局面板扩展入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
+  | enableMoreLayoutEntries | bool | 工具箱/工具栏中的布局面板扩展入口显示/隐藏 | Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableNameBadgeSettings | bool | 会中"更多"面板、设置页及移动端设置项的名牌设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）"网课模式"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
 
