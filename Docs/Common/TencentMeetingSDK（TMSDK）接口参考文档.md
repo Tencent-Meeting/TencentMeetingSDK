@@ -191,6 +191,7 @@
 | 2026-07-10 | 3.43.100 | 新增接口：setAppearanceMode（设置外观模式）、getAppearanceMode（获取外观模式）；新增回调：onAppearanceChanged（外观模式变化回调）；初始化参数InitParam新增appearance_mode字段支持设置默认外观模式；通用配置新增音视频、字幕等配置项（详见UserConfigService配置项列表）；新增错误码：[-1078] --用户正在入会 |
 | 2026-09-22| 3.45.100 | 新增接口：checkVoicePrintIsCollected（检查声纹是否已采集）、showVoicePrintRecordView（打开声纹录制页面）、deleteVoicePrint（删除声纹） |
 | 2026-10-30 | 3.45.200 | 新增接口：TMSDK.setCorpAvatarAccessTokenByJSON（设置企业托管头像密钥）、InMeetingService.updateMembersProfilesByJSON（设置会中成员昵称）；新增回调：SDKCallback.onSetCorpAvatarAccessTokenResult（设置企业托管头像密钥回调结果）；InMeetingCallback.onQueryMembersProfiles待查询会中成员回调；InMeetingCallback.onUpdateMembersProfilesResult宿主调用设置会中成员昵称接口的结果； |
+| 2026-12-31 | 3.34.301 for HarmonyOS | 新增服务：UserConfigService(用户配置服务)；新增设置/获取用户配置接口setUserConfiguration()、getUserConfiguration()；支持配置enableInMeetingSettings（屏蔽会中设置入口）；enableOnlineCoursesMode（屏蔽‘网课模式’设置入口）；enableMeetingEndAlert（屏蔽‘解散会议’后的弹窗提醒）等开关；|
 
 
 
@@ -2867,10 +2868,10 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | 设置项key | 类型 | 默认值 | 说明 | 平台 | 可用版本 | 错误码 |
   | ------ | :------: | :------: | :------: | :------: | :------: | ------ |
   | enableNearDiscover | bool | false | 是否启用近场发现 | 全部 | >= 3.30.200 | -6001 设置失败<br>-6002 无蓝牙权限 |
-  | enableMeetingEndAlert | bool | false | 主持人解散会议后是否弹框提示 | 全部 | >= 3.43.111 | -6001 设置失败 |
+  | enableMeetingEndAlert | bool | false | 主持人解散会议后是否弹框提示 | 全部 | >= 3.43.111 或 HarmonyOS平台 >= 3.34.301 | -6001 设置失败 |
   | enableCloudRecordDetail | bool | true | 设置-云录制"查看详情"入口显示/隐藏 | Mac,Win | >= 3.43.111 | -6001 设置失败 |
   | enableLocalRecordAfterMeetingOpenFolder | bool | true | 是否在本地录制结束后自动打开所在文件夹。注意：该开关仅对原本不自动打开的场景生效，不会影响产品本身要求打开的场景（如本地录制与云录制混合录制时始终会打开） | Mac,Win | >= 3.45.100 | -6001 设置失败 |
-  | enableQuickPip | bool | false | 是否开启快捷浮窗/画中画 | Android & iOS | >= 3.30.200 | -6001 设置失败 |
+  | enableQuickPip | bool | false | 是否开启快捷浮窗/画中画 | Android & iOS | >= 3.30.200 或 HarmonyOS平台 >= 3.34.301| -6001 设置失败 |
 
   **常规设置**
 
@@ -2925,10 +2926,10 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableTranscription | bool | 工具箱"文字转写"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开 |
   | enableJiYao | bool | 工具箱"元宝纪要"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开；关闭后入口隐藏、元宝弹幕关闭、入会元宝纪要提示隐藏，相当于总开关 |
   | enableAnnotationSave | bool | 批注工具栏"保存"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
-  | enableInMeetingSettings | bool | 会中顶部栏设置按钮显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅允许在非会中状态设置，会中禁止修改 |
+  | enableInMeetingSettings | bool | 会中顶部栏设置按钮显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 或 HarmonyOS平台 >= 3.34.301 | 默认值：开；仅允许在非会中状态设置，会中禁止修改 |
   | enableMoreLayoutEntries | bool | 工具箱/工具栏中的布局面板扩展入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableNameBadgeSettings | bool | 会中"更多"面板、设置页及移动端设置项的名牌设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
-  | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）"网课模式"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | - |
+  | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）"网课模式"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 或 HarmonyOS平台 >= 3.34.301 | - |
   | enableVoicePrintRecognitionSettings | bool | 声纹识别设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅控制设置页入口是否展示，不改变声纹识别功能开关 |
 
   > 以上设置项均需在初始化并登录后调用生效；`config_value`按对应类型（bool/int/string）传递，具体格式参考`setUserConfiguration`函数示例。
