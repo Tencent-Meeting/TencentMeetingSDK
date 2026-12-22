@@ -2846,6 +2846,7 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
 * 函数说明：
   * 设置用户使用配置，用以设置使用偏好或开关功能。通过JSON字符串传递代理配置参数
   * 调用时机：需要初始化、登录
+  * 未登录调用时，回调code返回-1006（`kTMSDKErrorUserNotAuthorized`）**[>= 3.45.201]**；3.45.201 之前版本返回-6001。
 * 返回值说明：无
 * 参数说明：
   
@@ -2902,6 +2903,7 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableEchoCancellation | bool | 音乐模式与专业音频：是否启用回声消除 | Mac,Win | >= 3.43.100 | 桌面端特有；可实现为仅会外可配置，会中调用返回失败 |
   | enableDigitalAGC | bool | 音乐模式与专业音频：是否启用数字AGC | Mac,Win | >= 3.43.100 | 桌面端特有；可实现为仅会外可配置，会中调用返回失败 |
   | enableVoicePrintRecognition | bool | 是否启用声纹识别 | Android,iOS,Mac,Win | >= 3.45.200 | - |
+  | enableVoicePrintRecognitionSettings | bool | 声纹识别设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅控制设置页入口是否展示，不改变声纹识别功能开关 |
 
   **字幕与转写**
 
@@ -2927,10 +2929,11 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableJiYao | bool | 工具箱"元宝纪要"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开；关闭后入口隐藏、元宝弹幕关闭、入会元宝纪要提示隐藏，相当于总开关 |
   | enableAnnotationSave | bool | 批注工具栏"保存"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableInMeetingSettings | bool | 会中顶部栏设置按钮显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 或 HarmonyOS平台 >= 3.34.301 | 默认值：开；仅允许在非会中状态设置，会中禁止修改 |
-  | enableMoreLayoutEntries | bool | 工具箱/工具栏中的布局面板扩展入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
+  | enableMoreLayoutEntries | bool | 工具箱/工具栏中的布局面板扩展入口显示/隐藏 | Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableNameBadgeSettings | bool | 会中"更多"面板、设置页及移动端设置项的名牌设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
-  | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）"网课模式"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 或 HarmonyOS平台 >= 3.34.301 | - |
+  | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）"网课模式"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 或 HarmonyOS平台 >= 3.34.301 | 默认值：开 |
   | enableVoicePrintRecognitionSettings | bool | 声纹识别设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开；仅控制设置页入口是否展示，不改变声纹识别功能开关 |
+
 
   > 以上设置项均需在初始化并登录后调用生效；`config_value`按对应类型（bool/int/string）传递，具体格式参考`setUserConfiguration`函数示例。
 
@@ -2949,6 +2952,7 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
 * 函数说明：
   * 查询用户使用配置，返回用户配置的JSON字符串
   * 调用时机：需要初始化、登录
+  * 未登录调用时，回调code返回-1006（`kTMSDKErrorUserNotAuthorized`）**[>= 3.45.201]**；3.45.201 之前版本返回-6501。
 * 参数说明：
 	* config_key是字符串类型，为功能设置的key
 * 返回值说明：
