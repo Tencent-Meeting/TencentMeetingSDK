@@ -26,6 +26,7 @@
     + [getUserConfigService](#getuserconfigservice)
     + [setAppearanceMode](#setappearancemode)
     + [getAppearanceMode](#getappearancemode)
+    + [setCorpAvatarAccessTokenByJSON](#setcorpavataraccesstokenbyjson)
   * [2.2 SDKCallback 回调代理](#22-sdkcallback-回调代理)
     + [onSDKInitializeResult](#onsdkinitializeresult)
     + [onSDKUninitializeResult](#onsdkuninitializeresult)
@@ -38,6 +39,7 @@
     + [onAddUsersResult](#onaddusersresult)
     + [onAppearanceChanged](#onappearancechanged)
     + [onParseMeetingInfoUrl](#onparsemeetinginfourl)
+    + [onSetCorpAvatarAccessTokenResult](#onsetcorpavataraccesstokenresult)
 - [3. AccountService 说明](#3-accountservice-说明)
   * [3.1 AccountService 成员函数](#31-accountservice-成员函数)
     + [setCallback](#setcallback-1)
@@ -76,6 +78,7 @@
     + [enableRingInvitationView](#enableringinvitationview)
     + [handleRingInvitation](#handleringinvitation)
     + [openQRCodeUrl](#openqrcodeurl)
+    + [openPrivacyPage](#openprivacypage)
     + [discoverNearScreenCastCode](#discoverNearScreenCastCode)
     + [showAIAssistantView](#showAIAssistantView)
     + [showRoomsControllerView](#showRoomsControllerView)
@@ -88,6 +91,7 @@
     + [onActionResult](#onactionresult)
     + [onShowAddressBook](#onshowaddressbook)
     + [onRingInvitationEvent](#onringinvitationevent)
+    + [onVoiceRecordStatusChange](#onvoicerecordstatuschange)
     + [onOpenQRCodeUrlResult](#onopenqrcodeurlresult)
 - [5. InMeetingService 说明](#5-inmeetingservice-说明)
   * [5.1 InMeetingService 成员函数](#51-inmeetingservice-成员函数)
@@ -807,14 +811,14 @@ AccountService用来管理账户的登录、登出和账户信息，在所有会
 ## 3.1 AccountService 成员函数
 
 ### setCallback
-* 函数形式：**void setCallback(AuthenticationCallback callback)**
+* 函数形式：**void setCallback(AuthenticationCallback? callback)**
 * 函数说明：设置回调代理`AuthenticationCallback`，重复调用会覆盖原有回调代理的值。
 * 返回值说明：无
 * 参数说明：
 
 |参数名 |参数类型 |参数必填 |参数默认值 |参数说明 |
 |---|---|---|---|---|
-|callback |AuthenticationCallback |是 |(无) |接入方实现的回调代理实例 |
+|callback |AuthenticationCallback? |是 |(无) |接入方实现的回调代理实例 |
 
 
 ### login
@@ -1114,7 +1118,9 @@ AuthenticationCallback 需实现以下成员函数：
 
 
 ### showMeetingDetailView
-- 函数形式：**void showMeetingDetailView(string meeting_id, string current_sub_meeting_id, string start_time, bool is_history)**
+- 函数形式：
+  - **void showMeetingDetailView(string meeting_id, string current_sub_meeting_id, string start_time)**
+  - **void showMeetingDetailView(string meeting_id, string current_sub_meeting_id, string start_time, bool is_history)**
 * 可用版本： 
   * 版本 >= 3.6.200: `iOS` / `Android` / `Win` / `Mac`
 * 可用平台：**HarmonyOS暂不支持**
@@ -2473,7 +2479,9 @@ InMeetingCallback 需实现以下成员函数：
 
 
 ### onInviteMeeting
-* 函数形式：**void onInviteMeeting(string invite_info)**
+* 函数形式：
+  - **void onInviteMeeting(string invite_info)**
+  - **void onInviteMeeting(string invite_info, string ret_info)**
 * 可用版本与平台： 
   * 版本 >= 3.30.100: `HarmonyOS` 
   * 全版本: `iOS` / `Android` / `Win` / `Mac` / `Linux`
@@ -2507,7 +2515,9 @@ invite_info内容
 
 
 ### onShowMeetingInfo
-* 函数形式：**void onShowMeetingInfo(string meeting_info)**
+* 函数形式：
+  - **void onShowMeetingInfo(string meeting_info)**
+  - **void onShowMeetingInfo(string meeting_info, string ret_info)**
 * 可用版本与平台： 
   * 版本 >= 3.30.100: `HarmonyOS` 
   * 全版本: `iOS` / `Android` / `Win` / `Mac` / `Linux`
