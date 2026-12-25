@@ -568,7 +568,7 @@ in_meeting_service = tm_sdk.getInMeetingService()   //获取InMeetingService
 
 ### getUserConfigService
 * 函数形式：**UserConfigService getUserConfigService()**
-* 可用版本：>= 3.30.200
+* 可用版本：>= 3.30.200；Linux >= 3.26.111
 * 函数说明：获取SDK`UserConfigService`的对象实例。
 * 返回值说明：`UserConfigService`的对象实例
 * 参数说明：无
@@ -2845,8 +2845,8 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
 ## 6.1 UserConfigService 成员函数
 ### SetUserConfiguration
 * 函数形式：**void setUserConfiguration(string config_key, string config_json, Callback complete)**
-* 可用版本：>= 3.30.200
-* 可用平台：iOS, Android, Windows, Mac
+* 可用版本：>= 3.30.200；Linux >= 3.26.111
+* 可用平台：iOS, Android, Windows, Mac, Linux
 * 函数说明：
   * 设置用户使用配置，用以设置使用偏好或开关功能。通过JSON字符串传递代理配置参数
   * 调用时机：需要初始化、登录
@@ -2874,7 +2874,7 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | ------ | :------: | :------: | :------: | :------: | :------: | ------ |
   | enableNearDiscover | bool | false | 是否启用近场发现 | 全部 | >= 3.30.200 | -6001 设置失败<br>-6002 无蓝牙权限 |
   | enableMeetingEndAlert | bool | false | 主持人解散会议后是否弹框提示 | 全部 | >= 3.43.111 | -6001 设置失败 |
-  | enableCloudRecordDetail | bool | true | 设置-云录制"查看详情"入口显示/隐藏； | Mac,Win,Linux | Mac Win>= 3.43.111, Linux >3.26.111 | -6001 设置失败 |
+  | enableCloudRecordDetail | bool | true | 设置-云录制"查看详情"入口显示/隐藏；；Linux 自 3.26.111 起支持 | Mac,Win,Linux | Mac Win>= 3.43.111, Linux >3.26.111 | -6001 设置失败 |
   | enableLocalRecordAfterMeetingOpenFolder | bool | true | 是否在本地录制结束后自动打开所在文件夹。注意：该开关仅对原本不自动打开的场景生效，不会影响产品本身要求打开的场景（如本地录制与云录制混合录制时始终会打开） | Mac,Win | >= 3.45.100 | -6001 设置失败 |
   | enableQuickPip | bool | false | 是否开启快捷浮窗/画中画 | Android & iOS | >= 3.30.200 | -6001 设置失败 |
 
@@ -2932,7 +2932,7 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableTranscription | bool | 工具箱"文字转写"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开 |
   | enableJiYao | bool | 工具箱"元宝纪要"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.43.100 | 默认值：开；关闭后入口隐藏、元宝弹幕关闭、入会元宝纪要提示隐藏，相当于总开关 |
   | enableAnnotationSave | bool | 批注工具栏"保存"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
-  | enableInMeetingSettings | bool | 会中顶部栏设置按钮显示/隐藏 | Android,iOS,Mac,Win,Linux | Android,iOS,Mac,Win>= 3.45.201, Linux >=3.26.111 | 默认值：开；仅允许在非会中状态设置，会中禁止修改 |
+  | enableInMeetingSettings | bool | 会中顶部栏设置按钮显示/隐藏 | Android,iOS,Mac,Win,Linux | Android,iOS,Mac,Win>= 3.45.201, Linux >=3.26.111 | 默认值：开；仅允许在非会中状态设置，会中禁止修改；Linux 自 3.26.111 起支持 |
   | enableMoreLayoutEntries | bool | 工具箱/工具栏中的布局面板扩展入口显示/隐藏 | Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableNameBadgeSettings | bool | 会中"更多"面板、设置页及移动端设置项的名牌设置入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
   | enableOnlineCoursesMode | bool | 主持人工具（安全菜单）"网课模式"入口显示/隐藏 | Android,iOS,Mac,Win | >= 3.45.201 | 默认值：开 |
@@ -2949,8 +2949,8 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
 
 ### GetUserConfiguration
 * 函数形式：**void getUserConfiguration(string config_key, Callback complete)**
-* 可用版本：>= 3.30.200
-* 可用平台：iOS, Android, Windows, Mac
+* 可用版本：>= 3.30.200；Linux >= 3.26.111
+* 可用平台：iOS, Android, Windows, Mac, Linux
 * 函数说明：
   * 查询用户使用配置，返回用户配置的JSON字符串
   * 调用时机：需要初始化、登录
