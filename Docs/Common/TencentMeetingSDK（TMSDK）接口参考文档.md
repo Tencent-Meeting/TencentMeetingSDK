@@ -2876,8 +2876,6 @@ UserConfigService用来管理用户配置，可以设置和获取用户配置。
   | enableNearDiscover | bool | false | 是否启用近场发现 | 全部 | >= 3.30.200 | -6001 设置失败<br>-6002 无蓝牙权限 |
   | enableMeetingEndAlert | bool | false | 主持人解散会议后是否弹框提示 | 全部 | Android、iOS、Win、Mac >= 3.43.111 或 HarmonyOS平台 >= 3.34.301 | -6001 设置失败 |
   | enableCloudRecordDetail | bool | true | 设置-云录制"查看详情"入口显示/隐藏； | Mac,Win,Linux | Mac Win>= 3.43.111, Linux >3.26.111 | -6001 设置失败 |
-  | enableMeetingEndAlert | bool | false | 主持人解散会议后是否弹框提示 | 全部 | >= 3.43.111 | -6001 设置失败 |
-  | enableCloudRecordDetail | bool | true | 设置-云录制"查看详情"入口显示/隐藏； | Mac,Win,Linux | Mac Win>= 3.43.111, Linux >3.26.111 | -6001 设置失败 |
   | enableLocalRecordAfterMeetingOpenFolder | bool | true | 是否在本地录制结束后自动打开所在文件夹。注意：该开关仅对原本不自动打开的场景生效，不会影响产品本身要求打开的场景（如本地录制与云录制混合录制时始终会打开） | Mac,Win | >= 3.45.100 | -6001 设置失败 |
   | enableQuickPip | bool | false | 是否开启快捷浮窗/画中画 | Android & iOS | >= 3.30.200 或 HarmonyOS平台 >= 3.34.301| -6001 设置失败 |
 
